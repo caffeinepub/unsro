@@ -1,0 +1,137 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.07 0.008 250;
+    --foreground: 0.95 0.008 90;
+    --card: 0.1 0.012 250;
+    --card-foreground: 0.92 0.008 90;
+    --popover: 0.1 0.012 250;
+    --popover-foreground: 0.92 0.008 90;
+    --primary: 0.72 0.12 75;
+    --primary-foreground: 0.08 0.008 250;
+    --secondary: 0.14 0.012 250;
+    --secondary-foreground: 0.85 0.008 90;
+    --muted: 0.14 0.01 250;
+    --muted-foreground: 0.55 0.008 250;
+    --accent: 0.72 0.12 75;
+    --accent-foreground: 0.08 0.008 250;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.95 0.008 90;
+    --border: 0.18 0.01 250;
+    --input: 0.15 0.01 250;
+    --ring: 0.72 0.12 75;
+    --radius: 0.25rem;
+    --chart-1: 0.72 0.12 75;
+    --chart-2: 0.65 0.08 250;
+    --chart-3: 0.5 0.1 200;
+    --chart-4: 0.6 0.12 140;
+    --chart-5: 0.55 0.15 30;
+    --sidebar: 0.09 0.01 250;
+    --sidebar-foreground: 0.85 0.008 90;
+    --sidebar-primary: 0.72 0.12 75;
+    --sidebar-primary-foreground: 0.08 0.008 250;
+    --sidebar-accent: 0.14 0.01 250;
+    --sidebar-accent-foreground: 0.85 0.008 90;
+    --sidebar-border: 0.18 0.01 250;
+    --sidebar-ring: 0.72 0.12 75;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Jost", sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: oklch(0.72 0.12 75);
+  }
+
+  .bg-gold {
+    background-color: oklch(0.72 0.12 75);
+  }
+
+  .border-gold {
+    border-color: oklch(0.72 0.12 75);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 20px oklch(0.72 0.12 75 / 0.3), 0 0 60px
+      oklch(0.72 0.12 75 / 0.1);
+  }
+
+  .glow-gold-text {
+    text-shadow: 0 0 30px oklch(0.72 0.12 75 / 0.5);
+  }
+
+  .noise-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.85 0.1 75),
+      oklch(0.72 0.12 75),
+      oklch(0.58 0.1 75)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(0.72 0.12 75 / 0.4),
+      transparent
+    );
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.07 0.008 250);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.72 0.12 75 / 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.72 0.12 75 / 0.7);
+}
